@@ -1,70 +1,231 @@
 ﻿
+//using System;
+
+//namespace Task1
+//{
+//    public class Animal
+//    {
+//        public virtual void Speak()
+//        {
+//            Console.WriteLine("Животное издаёт звук.");
+//        }
+//    }
+
+//    public class Dog : Animal
+//    {
+//        public override void Speak()
+//        {
+//            Console.WriteLine("Собака говорит: Гав-гав!");
+//        }
+//    }
+
+//    public class Cat : Animal
+//    {
+//        public override void Speak()
+//        {
+//            Console.WriteLine("Кошка говорит: Мяу!");
+//        }
+//    }
+
+//    public class Cow : Animal
+//    {
+//        public override void Speak()
+//        {
+//            Console.WriteLine("Корова говорит: Муу!");
+//        }
+//    }
+//}
+
+//namespace Task2
+//{
+//    public class Transport
+//    {
+//        public string Model { get; set; }
+
+//        public virtual void Move()
+//        {
+//            Console.WriteLine($"{Model}: транспорт движется.");
+//        }
+//    }
+
+//    public class Car : Transport
+//    {
+//        public override void Move()
+//        {
+//            base.Move();
+//            Console.WriteLine("Машина едет по дороге");
+//        }
+//    }
+
+//    public class Boat : Transport
+//    {
+//        public override void Move()
+//        {
+//            Console.WriteLine("Лодка плывёт по воде");
+//        }
+//    }
+
+//    public class Plane : Transport
+//    {
+//        public override void Move()
+//        {
+//            Console.WriteLine("Самолёт летит в небе");
+//        }
+//    }
+//}
+
+//namespace Task3
+//{
+//    public abstract class Shape
+//    {
+//        public abstract double GetArea();
+//    }
+
+//    public class Circle : Shape
+//    {
+//        public double Radius { get; set; }
+//        public override double GetArea() => Math.PI * Radius * Radius;
+//    }
+
+//    public class Square : Shape
+//    {
+//        public double Side { get; set; }
+//        public override double GetArea() => Side * Side;
+//    }
+
+//    public class Rectangle : Shape
+//    {
+//        public double Width { get; set; }
+//        public double Height { get; set; }
+//        public override double GetArea() => Width * Height;
+//    }
+//}
+
+//namespace Task4
+//{
+//    public class Transport
+//    {
+//        public string Model { get; set; }
+//        protected int Speed;
+
+//        public void ShowInfo()
+//        {
+//            Console.WriteLine($"Модель: {Model}, скорость: {Speed} км/ч");
+//        }
+
+//        public virtual void Move()
+//        {
+//            Console.WriteLine("Транспорт движется");
+//        }
+//    }
+
+//    public class Car : Transport
+//    {
+//        public void Accelerate(int value)
+//        {
+//            Speed += value;
+//        }
+
+//        public override void Move()
+//        {
+//            Console.WriteLine("Машина едет по дороге");
+//        }
+//    }
+
+//    public class Bicycle : Transport
+//    {
+//        public void Pedal()
+//        {
+//            Speed += 5;
+//        }
+
+//        public override void Move()
+//        {
+//            Console.WriteLine("Велосипед крутит педали");
+//        }
+//    }
+//}
+
+//public class Program
+//{
+//    public static void Main()
+//    {
+//        var car = new Task4.Car { Model = "Audi" };
+//        car.Accelerate(100);
+//        car.ShowInfo();
+//        car.Move();
+
+//        var bike = new Task4.Bicycle { Model = "Cube" };
+//        bike.Pedal();
+//        bike.ShowInfo();
+//        bike.Move();
+//    }
+//}
+
+//public class Transport
+//{
+//    public string Model { get; set; }
+
+//    public virtual void Move()
+//    {
+
+//        Console.WriteLine($"{Model}: транспорт движется.");
+//    }
+//}
 
 
-public class Transport
-{
-    public string Model { get; set; }
+//class Car : Transport
+//{
+//    public override void Move()
+//    {
 
-    public virtual void Move()
-    {
-
-        Console.WriteLine($"{Model}: транспорт движется.");
-    }
-}
+//        base.Move();
 
 
-class Car : Transport
-{
-    public override void Move()
-    {
+//        Console.WriteLine($"Машина {Model} едет по дороге.");
+//    }
+//}
 
-        base.Move();
-
-
-        Console.WriteLine($"Машина {Model} едет по дороге.");
-    }
-}
-
-class Boat : Transport
-{
-    public override void Move()
-    {
-        Console.WriteLine($"Лодка {Model} плывёт по воде.");
-    }
-}
+//class Boat : Transport
+//{
+//    public override void Move()
+//    {
+//        Console.WriteLine($"Лодка {Model} плывёт по воде.");
+//    }
+//}
 
 
-class Plane : Transport
-{
-    public override void Move()
-    {
-        Console.WriteLine($"Самолёт {Model} летит в небе.");
-    }
-}
+//class Plane : Transport
+//{
+//    public override void Move()
+//    {
+//        Console.WriteLine($"Самолёт {Model} летит в небе.");
+//    }
+//}
 
 
-class Program
-{
-    static void Main(string[] args)
-    {
+//class Program
+//{
+//    static void Main(string[] args)
+//    {
 
-        Car myCar = new Car { Model = "Toyota" };
-        myCar.Move();
+//        Car myCar = new Car { Model = "Toyota" };
+//        myCar.Move();
 
-        Console.WriteLine(); 
+//        Console.WriteLine(); 
 
 
-        Boat myBoat = new Boat { Model = "Айвенго" };
-        myBoat.Move();
+//        Boat myBoat = new Boat { Model = "Айвенго" };
+//        myBoat.Move();
 
-        Console.WriteLine();
+//        Console.WriteLine();
 
-        Plane myPlane = new Plane { Model = "Boeing 747" };
-        myPlane.Move();
+//        Plane myPlane = new Plane { Model = "Boeing 747" };
+//        myPlane.Move();
 
-        Console.ReadLine();
-    }
-}
+//        Console.ReadLine();
+//    }
+//}
 
 
 

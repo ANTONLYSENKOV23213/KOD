@@ -1,4 +1,282 @@
-﻿//using System;
+﻿abstract class Animal
+{
+    public string Name { get; set; }
+
+    public Animal(string name)
+    {
+        Name = name;
+        Console.WriteLine($"Создано животное: {Name}");
+    }
+
+    public void Eat()
+    {
+        Console.WriteLine($"{Name} ест.");
+    }
+
+    public abstract void MakeSound();
+}
+
+
+class Dog : Animal
+{
+    public Dog(string name) : base(name)
+    {
+
+    }
+
+    public override void MakeSound()
+    {
+        Console.WriteLine($"{Name}: Гав-гав!");
+    }
+}
+class Cat : Animal
+{
+    public Cat(string name) : base(name)
+    {
+
+    }
+
+    public override void MakeSound()
+    {
+        Console.WriteLine($"{Name}: Мяу-Мяу!");
+    }
+}
+
+
+
+
+
+//using System;
+
+
+//Shape[] shapes =
+//{
+//    new Circle { Radius = 5 },
+//    new Circle { Radius = 3 },
+//    new Rectangle { Width = 4, Height = 6 },
+//    new Rectangle { Width = 5, Height = 8 }
+//};
+
+
+//foreach (Shape shape in shapes)
+//{
+//    shape.Print();
+//}
+
+
+
+//abstract class Shape
+//{
+//    public abstract string Name { get; }
+
+//    public abstract double GetArea();
+
+//    public void Print()
+//    {
+//        Console.WriteLine($"{Name}: площадь = {GetArea()}");
+//    }
+//}
+
+
+
+//class Circle : Shape
+//{
+//    public double Radius { get; set; }
+
+//    public override string Name { get; } = "Круг";
+
+//    public override double GetArea()
+//    {
+//        return Math.PI * Radius * Radius;
+//    }
+//}
+
+
+
+//class Rectangle : Shape
+//{
+//    public double Width { get; set; }
+
+//    public double Height { get; set; }
+
+//    public override string Name { get; } = "Прямоугольник";
+
+//    public override double GetArea()
+//    {
+//        return Width * Height;
+//    }
+//}
+
+
+
+//using System;
+
+//namespace Task1
+//{
+//    public class Animal
+//    {
+//        public virtual void Speak()
+//        {
+//            Console.WriteLine("Животное издаёт звук.");
+//        }
+//    }
+
+//    public class Dog : Animal
+//    {
+//        public override void Speak()
+//        {
+//            Console.WriteLine("Собака говорит: Гав-гав!");
+//        }
+//    }
+
+//    public class Cat : Animal
+//    {
+//        public override void Speak()
+//        {
+//            Console.WriteLine("Кошка говорит: Мяу!");
+//        }
+//    }
+
+//    public class Cow : Animal
+//    {
+//        public override void Speak()
+//        {
+//            Console.WriteLine("Корова говорит: Муу!");
+//        }
+//    }
+//}
+
+//namespace Task2
+//{
+//    public class Transport
+//    {
+//        public string Model { get; set; }
+
+//        public virtual void Move()
+//        {
+//            Console.WriteLine($"{Model}: транспорт движется.");
+//        }
+//    }
+
+//    public class Car : Transport
+//    {
+//        public override void Move()
+//        {
+//            base.Move();
+//            Console.WriteLine("Машина едет по дороге");
+//        }
+//    }
+
+//    public class Boat : Transport
+//    {
+//        public override void Move()
+//        {
+//            Console.WriteLine("Лодка плывёт по воде");
+//        }
+//    }
+
+//    public class Plane : Transport
+//    {
+//        public override void Move()
+//        {
+//            Console.WriteLine("Самолёт летит в небе");
+//        }
+//    }
+//}
+
+//namespace Task3
+//{
+//    public abstract class Shape
+//    {
+//        public abstract double GetArea();
+//    }
+
+//    public class Circle : Shape
+//    {
+//        public double Radius { get; set; }
+//        public override double GetArea() => Math.PI * Radius * Radius;
+//    }
+
+//    public class Square : Shape
+//    {
+//        public double Side { get; set; }
+//        public override double GetArea() => Side * Side;
+//    }
+
+//    public class Rectangle : Shape
+//    {
+//        public double Width { get; set; }
+//        public double Height { get; set; }
+//        public override double GetArea() => Width * Height;
+//    }
+//}
+
+//namespace Task4
+//{
+//    public class Transport
+//    {
+//        public string Model { get; set; }
+//        protected int Speed;
+
+//        public void ShowInfo()
+//        {
+//            Console.WriteLine($"Модель: {Model}, скорость: {Speed} км/ч");
+//        }
+
+//        public virtual void Move()
+//        {
+//            Console.WriteLine("Транспорт движется");
+//        }
+//    }
+
+//    public class Car : Transport
+//    {
+//        public void Accelerate(int value)
+//        {
+//            Speed += value;
+//        }
+
+//        public override void Move()
+//        {
+//            Console.WriteLine("Машина едет по дороге");
+//        }
+//    }
+
+//    public class Bicycle : Transport
+//    {
+//        public void Pedal()
+//        {
+//            Speed += 5;
+//        }
+
+//        public override void Move()
+//        {
+//            Console.WriteLine("Велосипед крутит педали");
+//        }
+//    }
+//}
+
+//public class Program
+//{
+//    public static void Main()
+//    {
+//        var car = new Task4.Car { Model = "Audi" };
+//        car.Accelerate(100);
+//        car.ShowInfo();
+//        car.Move();
+
+//        var bike = new Task4.Bicycle { Model = "Cube" };
+//        bike.Pedal();
+//        bike.ShowInfo();
+//        bike.Move();
+//    }
+//}
+
+
+
+
+
+//using System;
 
 //Worker[] workers =
 //{
@@ -40,44 +318,44 @@
 //    }
 //}
 
-Soup soop = new Soup();
-Steak steak = new Steak();
-soop.Makedish();
-steak.Makedish();
-abstract class CookingProcess
-{
-    public void Prepare()
-    {
-        Console.WriteLine("Подготавливаем инградиенты");
-    }
-    public abstract void Cook();
-    public void Serve()
-    {
-        Console.WriteLine("Подаем готовое блюдо");
-    }
-    public void Makedish()
-    {
-        Prepare();
-        Cook();
-        Serve();
+//Soup soop = new Soup();
+//Steak steak = new Steak();
+//soop.Makedish();
+//steak.Makedish();
+//abstract class CookingProcess
+//{
+//    public void Prepare()
+//    {
+//        Console.WriteLine("Подготавливаем инградиенты");
+//    }
+//    public abstract void Cook();
+//    public void Serve()
+//    {
+//        Console.WriteLine("Подаем готовое блюдо");
+//    }
+//    public void Makedish()
+//    {
+//        Prepare();
+//        Cook();
+//        Serve();
 
-    }
-}
-class Soup : CookingProcess
-{
-    public override void Cook()
-    {
-        Console.WriteLine("Суп варится");
-    }
-}
-class Steak : CookingProcess
-{
-    public override void Cook()
-    {
-        Console.WriteLine("Стейк жарится");
-    }
+//    }
+//}
+//class Soup : CookingProcess
+//{
+//    public override void Cook()
+//    {
+//        Console.WriteLine("Суп варится");
+//    }
+//}
+//class Steak : CookingProcess
+//{
+//    public override void Cook()
+//    {
+//        Console.WriteLine("Стейк жарится");
+//    }
 
-}
+//}
 
 //Book book = new Book("1984", "George Orwell", 1949, 328);
 //book.PrintInfo();
